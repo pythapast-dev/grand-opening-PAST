@@ -217,7 +217,7 @@ function Hero() {
               OUR NEW OFFICE
               </div>
               <p className="mt-2 text-white/70 text-sm leading-relaxed"> 
-              Graha DLA, Lantai 2, unit 08, Jl Otto Iskandar Dinata No.392
+              Ballroom Graha DLA, Lantai 3, Jl Otto Iskandar Dinata No.392
               </p>
               <p className="mt-2 text-gold/70 text-sm leading-relaxed">
               Bandung Indonesia
@@ -247,7 +247,7 @@ function Hero() {
               </div>
               <div className="text-center sm:text-left">
                 <div className="text-gold text-xs font-semibold tracking-[0.2em]">Founder & CEO</div>
-                <h3 className="mt-2 text-white text-2xl font-bold">Adv. Jony, SE. SH. M.Si, CA, CPMA, CPHCM, CFrA, CMT, C.Ht®</h3>
+                <h3 className="mt-2 text-white text-2xl font-bold">Adv. Jony, SE. SH. M.Si, CA, CPMA, CPHCM, CFrA, CMT, C.Ht®, C.Med</h3>
                 <p className="mt-5 text-gold/80 text-sm leading-7">
                   Business Consulting <br />
                   Legal & Financial Consulting <br/>
