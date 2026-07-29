@@ -112,7 +112,7 @@ function Navbar() {
             </a>
           ))}
         </nav>
-        <a href="#contact" className="hidden lg:inline-flex btn-gold btn-gold-hover px-5 py-2.5 rounded-full text-sm font-semibold">
+        <a href="#attendance" className="hidden lg:inline-flex btn-gold btn-gold-hover px-5 py-2.5 rounded-full text-sm font-semibold">
           Book Consultation
         </a>
         <button className="lg:hidden text-white p-2" onClick={() => setOpen(!open)} aria-label="Toggle menu">
@@ -130,7 +130,7 @@ function Navbar() {
                 <a key={n.label} href={n.href} onClick={() => setOpen(false)}
                   className="text-white/85 hover:text-gold text-sm font-medium py-1.5">{n.label}</a>
               ))}
-              <a href="#contact" onClick={() => setOpen(false)} className="btn-gold text-center px-5 py-2.5 rounded-full text-sm font-semibold mt-2">
+              <a href="#attendance" onClick={() => setOpen(false)} className="btn-gold text-center px-5 py-2.5 rounded-full text-sm font-semibold mt-2">
                 Book Consultation
               </a>
             </div>
@@ -189,7 +189,7 @@ function Hero() {
             <span>NOW OFFICIALLY OPEN</span>
           </div>
             </Reveal>
-<Reveal delay={0.1}>
+  <Reveal delay={0.1}>
   <div className="mt-3">
 
     <h1 className="text-white font-black tracking-tight text-5xl md:text-6xl lg:text-7xl leading-none">
@@ -200,11 +200,25 @@ function Hero() {
       PT Pusat Andalan Sukses Terpadu
     </h2>
 
+   {/* Sharing Session */}
+    <div className="mt-8 flex flex-col items-center rounded-2xl border border-gold/20 bg-gold/5 px-6 py-6 md:px-10 md:py-8">
+      <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5">
+        <span className="text-gold text-xs md:text-sm font-black tracking-[0.2em]">
+          &nbsp;&&nbsp; SHARING SESSION
+        </span>
+      </div>
+
+      <h3 className="mt-4 text-2xl md:text-3xl font-extrabold text-white text-center">
+        Update Perpajakan Dunia Usaha 2026
+      </h3>
+    </div>
+
   </div>
 </Reveal>
           <Reveal delay={0.2}>
             <p className="mt-4 text-white/35 text-base md:text-lg leading-relaxed max-w-1xl mx-auto">
-            Celebrating the launch of our new office in Bandung — your trusted partner for integrated Legal, Tax, Curatorship, Forensic, Business, Psychology, Mental Health, and Professional Consulting services.
+            Celebrating the launch of our new office in Bandung <br/> 
+            your trusted partner for integrated Legal, Tax, Curatorship, Forensic, Business, Psychology, Mental Health, and Professional Consulting services.
             </p>
           </Reveal>
         </div>
@@ -688,54 +702,130 @@ function Locations() {
   );
 }
 
-// function Contact() {
-//   return (
-//     <section id="contact" className="py-28 bg-white">
-//       <div className="mx-auto max-w-7xl px-5 md:px-8 grid lg:grid-cols-2 gap-10">
-//         <Reveal>
-//           <div>
-//             <div className="text-gold text-xs font-bold tracking-[0.25em]">GET IN TOUCH</div>
-//             <h2 className="mt-3 text-4xl md:text-5xl font-black tracking-tight">Book Your <span className="gold-gradient-text">Consultation</span></h2>
-//             <p className="mt-4 text-muted-foreground max-w-md">Share a few details and our team will respond within 24 hours.</p>
-//             <form
-//               onSubmit={(e) => { e.preventDefault(); alert("Thank you — we will contact you shortly."); }}
-//               className="mt-8 grid gap-4"
-//             >
-//               <div className="grid sm:grid-cols-2 gap-4">
-//                 <input required placeholder="Full name" className="rounded-2xl border border-border px-4 py-3.5 outline-none focus:border-gold focus:ring-4 focus:ring-gold/15 transition" />
-//                 <input required type="email" placeholder="Email address" className="rounded-2xl border border-border px-4 py-3.5 outline-none focus:border-gold focus:ring-4 focus:ring-gold/15 transition" />
-//               </div>
-//               <input placeholder="Phone / WhatsApp" className="rounded-2xl border border-border px-4 py-3.5 outline-none focus:border-gold focus:ring-4 focus:ring-gold/15 transition" />
-//               <textarea required rows={5} placeholder="How can we help?" className="rounded-2xl border border-border px-4 py-3.5 outline-none focus:border-gold focus:ring-4 focus:ring-gold/15 transition resize-none" />
-//               <button className="btn-gold btn-gold-hover inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-semibold">
-//                 Send Message <Send size={16} />
-//               </button>
-//             </form>
-//           </div>
-//         </Reveal>
-//         <Reveal delay={0.15}>
-//           <div className="rounded-3xl overflow-hidden bg-secondary shadow-soft">
-//             <iframe
-//               title="Grand Tax Attorney Medan"
-//               src="https://www.google.com/maps?q=Medan,Indonesia&output=embed"
-//               className="w-full h-72 border-0"
-//               loading="lazy"
-//             />
-//             <div className="p-8">
-//               <h3 className="font-bold text-xl">PT Pusat Andalan Sukses Terpadu</h3>
-//               <p className="mt-2 text-sm text-muted-foreground">Jl. Cemara Boulevard Utara No.94, Medan</p>
-//               <div className="mt-6 grid gap-3 text-sm">
-//                 <div className="flex items-center gap-3"><Mail size={16} className="text-gold" /> hello@grandtaxattorney.id</div>
-//                 <div className="flex items-center gap-3"><MessageCircle size={16} className="text-gold" /> WhatsApp: +62 812 3456 7890</div>
-//                 <div className="flex items-center gap-3"><Clock size={16} className="text-gold" /> Mon–Fri · 08:00–17:00 WIB</div>
-//               </div>
-//             </div>
-//           </div>
-//         </Reveal>
-//       </div>
-//     </section>
-//   );
-// }
+function Attendance() {
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    const data = {
+      nama: formData.get("nama"),
+      instansi: formData.get("instansi"),
+      whatsapp: formData.get("wa"),
+      status: formData.get("status"),
+    };
+
+    // Nanti diganti URL Google Apps Script
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxU52csYe6_2gE5fPPm65nFzQHU3RJZGDDpEiaKv40p0jBpfF5fzy1-9uXE94A8wlvNxg/exec";
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify(data),
+      });
+
+     if (data.status === "hadir") {
+      alert(
+        "✅ Konfirmasi berhasil!\n\nTerima kasih telah mengonfirmasi kehadiran.\n\nKlik OK untuk bergabung ke Grup WhatsApp Grand Opening."
+      );
+
+      window.location.href =
+        "https://chat.whatsapp.com/KHC48s0oIzhBF2cKymWwze";
+    } else {
+      alert(
+        "Terima kasih telah mengonfirmasi bahwa Anda tidak dapat hadir."
+      );
+    }
+
+      form.reset();
+
+    } catch (err) {
+      alert("Terjadi kesalahan. Silakan coba kembali.");
+      console.error(err);
+    }
+  };
+
+  return (
+    <section id="attendance" className="py-28 bg-white">
+      <div className="mx-auto max-w-3xl px-5">
+
+        <Reveal>
+
+          <div className="text-center">
+
+            <div className="text-gold text-xs font-bold tracking-[0.25em]">
+              GRAND OPENING
+            </div>
+
+            <h2 className="mt-3 text-4xl md:text-5xl font-black tracking-tight">
+              Daftar <span className="gold-gradient-text">Hadir Tamu</span>
+            </h2>
+
+            <p className="mt-4 text-muted-foreground">
+              Mohon melengkapi data berikut sebagai konfirmasi kehadiran
+              pada acara Grand Opening PT Pusat Andalan Sukses Terpadu.
+            </p>
+
+          </div>
+
+          <form
+            onSubmit={handleSubmit}
+            className="mt-10 grid gap-5"
+          >
+
+            <input
+              required
+              name="nama"
+              placeholder="Nama Lengkap"
+              className="rounded-2xl border border-border px-5 py-3.5"
+            />
+
+            <input
+              required
+              name="instansi"
+              placeholder="Instansi / Perusahaan"
+              className="rounded-2xl border border-border px-5 py-3.5"
+            />
+
+            <input
+              required
+              name="wa"
+              placeholder="Nomor WhatsApp"
+              className="rounded-2xl border border-border px-5 py-3.5"
+            />
+
+            <select
+              required
+              name="status"
+              className="rounded-2xl border border-border px-5 py-3.5"
+            >
+              <option value="">Pilih Kehadiran</option>
+              <option value="hadir">✅ Hadir</option>
+              <option value="tidak">❌ Tidak Hadir</option>
+            </select>
+
+            <p className="text-sm text-muted-foreground">
+              * Tamu yang memilih <b>Hadir</b> akan diarahkan ke Grup WhatsApp
+              Grand Opening setelah mengirim konfirmasi.
+            </p>
+
+            <button
+              type="submit"
+              className="btn-gold rounded-full py-4 font-semibold"
+            >
+              Konfirmasi Kehadiran
+            </button>
+
+          </form>
+
+        </Reveal>
+
+      </div>
+    </section>
+  );
+}
 
 
 function Footer() {
@@ -831,7 +921,7 @@ function LandingPage() {
       <VideoSection />
       <AboutUs />
       <Locations />
-      {/* <Contact /> */}
+      <Attendance />
       <Footer />
       <FloatingUI />
     </main>
