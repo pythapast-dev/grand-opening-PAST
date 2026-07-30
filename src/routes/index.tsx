@@ -542,6 +542,10 @@ function AboutUs() {
                 Talent Psychology Insight
               </h4>
 
+               <h4 className="text-2xl font-bold">
+                Mediator (MA)
+              </h4>
+
             </div>
 
             {/* Founder */}

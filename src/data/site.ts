@@ -17,6 +17,7 @@ export const services = [
   { image: "/Galeri/TraumaCenter.png", title: "Indonesia Tax Trauma Center", subtitle: "Pusat Rehabilitasi Trauma Pajak Indonesia", desc: "Dedicated support services to relieve stress, anxiety, and confusion caused by complex tax regulations and compliance pressures." },
   { image: "/Galeri/Mindfulme.png", title: "Mindfulme", subtitle: "Platform Kesehatan Mental & Bantuan Hukum", desc: "Providing professional mental health support and legal assistance in a safe, confidential, and supportive environment." },
   { image: "/Galeri/ASLF.png", title: "Kurator", subtitle: "Kurator & Pengurus Kepailitan", desc: "Professional insolvency administration, business restructuring, and asset management services for sustainable recovery." },
+  { image: "/Galeri/ASLF.png", title: "Mediator", subtitle: "Mediator (MA)", desc: "Providing professional mediation services by a Supreme Court Certified Mediator, helping parties resolve civil and commercial disputes through fair, confidential, and mutually beneficial agreements." },
 ];
 
 export const gallery = [
@@ -37,11 +38,11 @@ export const gallery = [
 export const locations = [
   { city: "Bandung", address: "Graha DLA, Lantai 2, unit 08, Jl. Otto Iskandar Dinata No.392, Nyengseret, Kec Astanaanyar, Kota Bandung" },
   { city: "Medan", address: "Komplek Cemara Asri, Jl. Boulevard Raya No.81, Medan Estate, Kec. Percut Sei Tuan, Kabupaten Deli Serdang, Sumatera Utara 20221" },
-  { city: "Batam", address: "Jl. Laksamana Bintan, Komp. Tanah mas Blok A No. 6 Sei Panas, Kec. Batam kota, Kota Batam, Kepulauan Riau 29432"},
-  { city: "Riau", address: "Komplek RBC No. B-35, Jl. Riau, Air Hita, Payung Sekaki, Pekanbaru City, Riau 28291"},
   { city: "Surabaya", address: "Lantai 2, Jl. Klampis Jaya No.102 - 120, Klampis Ngasem, Kec. Sukolilo, Surabaya, Jawa Timur 60117" },
-  { city: "Semarang", address: "BSB City Ruko Arcadia Ivy Park Blok D1-08, Pesantren, Kec. Mijen, Kota Semarang, Jawa Tengah 50212" },
+  { city: "Riau", address: "Komplek RBC No. B-35, Jl. Riau, Air Hita, Payung Sekaki, Pekanbaru City, Riau 28291"},
+  { city: "Batam", address: "Jl. Laksamana Bintan, Komp. Tanah mas Blok A No. 6 Sei Panas, Kec. Batam kota, Kota Batam, Kepulauan Riau 29432"},
   { city: "Denpasar", address: "Orange Asia Office, Jl. Pura Demak Lange 3, Pemecutan Klod, Kec. Denpasar Bar., Kota Denpasar, Bali 80119" },
+  { city: "Semarang", address: "BSB City Ruko Arcadia Ivy Park Blok D1-08, Pesantren, Kec. Mijen, Kota Semarang, Jawa Tengah 50212" },
 ];
 
 
