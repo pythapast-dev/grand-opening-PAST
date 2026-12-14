@@ -36,6 +36,7 @@ export const gallery = [
 ];
 
 export const locations = [
+  { city: "Jakarta", address: "Latinos Bussines District, Jl. Raya Rawa Buntu Blk. D11 No.3, Rw. Buntu, Kec. Serpong, Kota Tangerang Selatan, Banten 15318" },
   { city: "Bandung", address: "Graha DLA, Lantai 2, unit 08, Jl. Otto Iskandar Dinata No.392, Nyengseret, Kec Astanaanyar, Kota Bandung" },
   { city: "Medan", address: "Komplek Cemara Asri, Jl. Boulevard Raya No.81, Medan Estate, Kec. Percut Sei Tuan, Kabupaten Deli Serdang, Sumatera Utara 20221" },
   { city: "Surabaya", address: "Lantai 2, Jl. Klampis Jaya No.102 - 120, Klampis Ngasem, Kec. Sukolilo, Surabaya, Jawa Timur 60117" },

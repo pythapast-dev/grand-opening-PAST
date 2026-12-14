@@ -15,7 +15,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Grand Opening PAST" },
-      { name: "description", content: "Grand Opening in Bandung. Premium tax attorney, corporate tax, litigation, audit and management consulting across 9 offices in Indonesia." },
+      { name: "description", content: "Grand Opening in Surabaya. Premium tax attorney, corporate tax, litigation, audit and management consulting across 9 offices in Indonesia." },
       { property: "og:title", content: "PT Pusat Andalan Sukses Terpadu" },
       { property: "og:description", content: "Trusted partner for tax attorney, corporate tax, litigation, audit and management consulting." },
       { property: "og:url", content: "/" },
@@ -200,24 +200,11 @@ function Hero() {
       PT Pusat Andalan Sukses Terpadu
     </h2>
 
-   {/* Sharing Session */}
-    <div className="mt-8 flex flex-col items-center rounded-2xl border border-gold/20 bg-gold/5 px-6 py-6 md:px-10 md:py-8">
-      <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5">
-        <span className="text-gold text-xs md:text-sm font-black tracking-[0.2em]">
-          &nbsp;&&nbsp; SHARING SESSION
-        </span>
-      </div>
-
-      <h3 className="mt-4 text-2xl md:text-3xl font-extrabold text-white text-center">
-        Update Perpajakan Dunia Usaha 2026
-      </h3>
-    </div>
-
   </div>
 </Reveal>
           <Reveal delay={0.2}>
             <p className="mt-4 text-white/35 text-base md:text-lg leading-relaxed max-w-1xl mx-auto">
-            Celebrating the launch of our new office in Bandung <br/> 
+            Celebrating the launch of our new office in Jakarta <br/> 
             your trusted partner for integrated Legal, Tax, Curatorship, Forensic, Business, Psychology, Mental Health, and Professional Consulting services.
             </p>
           </Reveal>
@@ -231,14 +218,14 @@ function Hero() {
               OUR NEW OFFICE
               </div>
               <p className="mt-2 text-white/70 text-sm leading-relaxed"> 
-              Ballroom Graha DLA, Lantai 3, Jl Otto Iskandar Dinata No.392
+              Latinos Business District, Jl. Raya Rawa Buntu Blk. D11 No.3, Rw. Buntu, Kec. Serpong, Kota Tangerang Selatan, Banten 15318
               </p>
               <p className="mt-2 text-gold/70 text-sm leading-relaxed">
-              Bandung Indonesia
+              Jakarta  Indonesia
               </p>
               <div className="mt-6 grid gap-4 text-white/80 text-sm">
                 <div className="flex items-start gap-2"><Phone size={16} className="text-gold mt-0.5 shrink-0" /><span>0811619780</span></div>
-                <div className="flex items-start gap-2"><Clock size={16} className="text-gold mt-0.5 shrink-0" /><span>Jumat 7 Agustus | 14:30–17:00</span></div>
+                <div className="flex items-start gap-2"><Clock size={16} className="text-gold mt-0.5 shrink-0" /><span>Sabtu 19 Desember | 12:30–Selesai</span></div>
               </div>
               <div className="mt-6 flex flex-wrap gap-2">
                 {["Tax & Customs Law", "Legal Services", "Tax Consulting", "Forensic Audit", "State Registered Accountant",  "Business Consulting", "Curatorship & PKPU","Hypnotherapy", "Psychology & Mental Health" ].map((t) => (
@@ -707,9 +694,18 @@ function Locations() {
 }
 
 function Attendance() {
+  const [submitting, setSubmitting] = useState(false);
+  const [toast, setToast] = useState<null | { type: "success" | "info" | "error"; msg: string }>(null);
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 4000);
+    return () => clearTimeout(t);
+  }, [toast]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submitting) return;
 
     const form = e.currentTarget;
     const formData = new FormData(form);
@@ -721,115 +717,84 @@ function Attendance() {
       status: formData.get("status"),
     };
 
-    // Nanti diganti URL Google Apps Script
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxU52csYe6_2gE5fPPm65nFzQHU3RJZGDDpEiaKv40p0jBpfF5fzy1-9uXE94A8wlvNxg/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwlX7I9GNmd7GptQ9AEWOaeKNoJdMMMYQjtlCQmx_-IDKcBHhJmCSIA6jFGPO_3L5CL/exec";
 
+    setSubmitting(true);
     try {
       await fetch(SCRIPT_URL, {
         method: "POST",
         body: JSON.stringify(data),
       });
 
-     if (data.status === "hadir") {
-      alert(
-        "✅ Konfirmasi berhasil!\n\nTerima kasih telah mengonfirmasi kehadiran.\n\nKlik OK untuk bergabung ke Grup WhatsApp Grand Opening."
-      );
-
-      window.location.href =
-        "https://chat.whatsapp.com/KHC48s0oIzhBF2cKymWwze";
-    } else {
-      alert(
-        "Terima kasih telah mengonfirmasi bahwa Anda tidak dapat hadir."
-      );
-    }
-
+      if (data.status === "hadir") {
+        setToast({ type: "success", msg: "✅ Terima kasih! Kehadiran Anda sudah terkonfirmasi." });
+      } else {
+        setToast({ type: "info", msg: "Terima kasih atas konfirmasinya. Semoga bisa bertemu di lain kesempatan." });
+      }
       form.reset();
-
     } catch (err) {
-      alert("Terjadi kesalahan. Silakan coba kembali.");
+      setToast({ type: "error", msg: "Terjadi kesalahan. Silakan coba kembali." });
       console.error(err);
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
     <section id="attendance" className="py-28 bg-white">
       <div className="mx-auto max-w-3xl px-5">
-
         <Reveal>
-
           <div className="text-center">
-
-            <div className="text-gold text-xs font-bold tracking-[0.25em]">
-              GRAND OPENING
-            </div>
-
+            <div className="text-gold text-xs font-bold tracking-[0.25em]">GRAND OPENING</div>
             <h2 className="mt-3 text-4xl md:text-5xl font-black tracking-tight">
               Daftar <span className="gold-gradient-text">Hadir Tamu</span>
             </h2>
-
             <p className="mt-4 text-muted-foreground">
               Mohon melengkapi data berikut sebagai konfirmasi kehadiran
               pada acara Grand Opening PT Pusat Andalan Sukses Terpadu.
             </p>
-
           </div>
 
-          <form
-            onSubmit={handleSubmit}
-            className="mt-10 grid gap-5"
-          >
-
-            <input
-              required
-              name="nama"
-              placeholder="Nama Lengkap"
-              className="rounded-2xl border border-border px-5 py-3.5"
-            />
-
-            <input
-              required
-              name="instansi"
-              placeholder="Instansi / Perusahaan"
-              className="rounded-2xl border border-border px-5 py-3.5"
-            />
-
-            <input
-              required
-              name="wa"
-              placeholder="Nomor WhatsApp"
-              className="rounded-2xl border border-border px-5 py-3.5"
-            />
-
-            <select
-              required
-              name="status"
-              className="rounded-2xl border border-border px-5 py-3.5"
-            >
+          <form onSubmit={handleSubmit} className="mt-10 grid gap-5">
+            <input required name="nama" placeholder="Nama Lengkap" className="rounded-2xl border border-border px-5 py-3.5" />
+            <input required name="instansi" placeholder="Instansi / Perusahaan" className="rounded-2xl border border-border px-5 py-3.5" />
+            <input required name="wa" placeholder="Nomor WhatsApp" className="rounded-2xl border border-border px-5 py-3.5" />
+            <select required name="status" className="rounded-2xl border border-border px-5 py-3.5">
               <option value="">Pilih Kehadiran</option>
               <option value="hadir">✅ Hadir</option>
               <option value="tidak">❌ Tidak Hadir</option>
             </select>
-
-            <p className="text-sm text-muted-foreground">
-              * Tamu yang memilih <b>Hadir</b> akan diarahkan ke Grup WhatsApp
-              Grand Opening setelah mengirim konfirmasi.
-            </p>
-
             <button
               type="submit"
-              className="btn-gold rounded-full py-4 font-semibold"
+              disabled={submitting}
+              className="btn-gold rounded-full py-4 font-semibold disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              Konfirmasi Kehadiran
+              {submitting ? "Mengirim..." : "Konfirmasi Kehadiran"}
             </button>
-
           </form>
-
         </Reveal>
-
       </div>
+
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 30 }}
+            className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] max-w-[90vw] rounded-2xl px-6 py-4 text-sm font-medium shadow-soft text-white ${
+              toast.type === "success" ? "bg-emerald-600"
+              : toast.type === "error" ? "bg-red-600"
+              : "bg-ink"
+            }`}
+          >
+            {toast.msg}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
+
 
 
 function Footer() {
