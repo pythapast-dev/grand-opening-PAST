@@ -225,7 +225,7 @@ function Hero() {
               </p>
               <div className="mt-6 grid gap-4 text-white/80 text-sm">
                 <div className="flex items-start gap-2"><Phone size={16} className="text-gold mt-0.5 shrink-0" /><span>0811619780</span></div>
-                <div className="flex items-start gap-2"><Clock size={16} className="text-gold mt-0.5 shrink-0" /><span>Sabtu 19 Desember | 12:30–Selesai</span></div>
+                <div className="flex items-start gap-2"><Clock size={16} className="text-gold mt-0.5 shrink-0" /><span>Jumat 8 Januari | 12:30–Selesai</span></div>
               </div>
               <div className="mt-6 flex flex-wrap gap-2">
                 {["Tax & Customs Law", "Legal Services", "Tax Consulting", "Forensic Audit", "State Registered Accountant",  "Business Consulting", "Curatorship & PKPU","Hypnotherapy", "Psychology & Mental Health" ].map((t) => (
