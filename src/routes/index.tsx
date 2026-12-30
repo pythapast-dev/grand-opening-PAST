@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Undangan Grand Opening PT Pusat Andalan Sukses Terpadu" },
       { property: "og:description", content: "Jumat, 8 Januari 2027, pukul 13.00 WIB" },
       { property: "og:url", content: "/" },
-      { property: "og:image", content: "https://grand-opening-past.vercel.app/Galeri/preview.jpeg" },
+      { property: "og:image", content: "https://grand-opening-past.vercel.app/Galeri/preview-wa.jpg" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
