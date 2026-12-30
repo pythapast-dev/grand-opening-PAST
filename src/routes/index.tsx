@@ -19,9 +19,12 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "PT Pusat Andalan Sukses Terpadu" },
       { property: "og:description", content: "Trusted partner for tax attorney, corporate tax, litigation, audit and management consulting." },
       { property: "og:url", content: "/" },
-      { property: "og:image", content: "https://grand-opening-past.vercel.app/Galeri/preview.jpg" },
+      { property: "og:image", content: "https://grand-opening-past.vercel.app/Galeri/preview.jpeg" },
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" },
       { rel: "canonical", href: "/" },
       { rel: "icon", type: "image/png", href: "/Galeri/Logo.png" },
     ],
@@ -96,7 +99,7 @@ function Navbar() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   return (
-    <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? "bg-[#12203A]/95 py-3" : "py-5"}`}>
+    <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? "bg-[#0E1A33]/95 py-3" : "py-5"}`}>
       <div className="mx-auto max-w-7xl px-5 md:px-8 flex items-center justify-between gap-6">
         <a href="#home" className="flex items-center gap-2.5 shrink-0">
           <div className="h-9 w-9 rounded-xl bg-[#2447D8] text-white grid place-items-center font-black text-[15px]">G</div>
@@ -123,7 +126,7 @@ function Navbar() {
         {open && (
           <motion.div
             initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
-            className="lg:hidden mx-5 mt-3 bg-[#12203A]/95 rounded-2xl p-5"
+            className="lg:hidden mx-5 mt-3 bg-[#0E1A33]/95 rounded-2xl p-5"
           >
             <div className="flex flex-col gap-3">
               {nav.map((n) => (
@@ -144,12 +147,20 @@ function Navbar() {
 function RibbonHalf() {
   return (
     <svg viewBox="0 0 200 130" className="block w-full">
-      <path d="M0 38 Q90 56 200 42 L200 70 Q90 84 0 66 Z" fill="#D7263D" />
-      <path d="M0 43 Q90 61 200 47" fill="none" stroke="#FF8A98" strokeWidth="2" />
-      <path d="M194 62 L150 122 L167 117 L174 130 L204 68 Z" fill="#A5132A" />
-      <path d="M198 54 C150 0 108 14 128 52 C142 82 176 72 198 60 Z" fill="#E8324A" />
-      <path d="M190 53 C160 25 134 26 142 49 C150 66 174 62 190 58 Z" fill="#9E1026" />
-      <path d="M200 40 Q180 38 180 56 Q180 74 200 72 Z" fill="#C21B33" />
+      <defs>
+        <linearGradient id="satin" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#7D0D1F" />
+          <stop offset="0.35" stopColor="#BE1830" />
+          <stop offset="1" stopColor="#640A19" />
+        </linearGradient>
+      </defs>
+      <rect y="38" width="200" height="30" fill="url(#satin)" />
+      {/* ekor pita */}
+      <path d="M198 54 L176 54 L158 116 L170 109 L181 119 Z" fill="#7D0D1F" />
+      {/* roset lipit */}
+      <circle cx="200" cy="54" r="32" fill="#7D0D1F" />
+      <circle cx="200" cy="54" r="26" fill="none" stroke="#B3192F" strokeWidth="11" strokeDasharray="5 5" />
+      <circle cx="200" cy="54" r="19" fill="#9B1228" stroke="white" strokeWidth="1.5" />
     </svg>
   );
 }
@@ -159,19 +170,24 @@ function Hero() {
   const cut = { delay: 1.4, duration: 1 };
 
   return (
-    <section id="home" className="min-h-svh bg-[#F3F5F9] text-[#12203A] flex items-center justify-center px-4 py-8">
+    <section id="home" className="min-h-svh bg-[radial-gradient(ellipse_at_top,#24407A,#0E1A33_55%,#070D1C)] text-white flex items-center justify-center px-3 py-5 md:py-12">
+      {/* Bingkai lengkung seperti pintu kantor yang dibuka */}
       <motion.div
-        initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}
-        className="w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-xl grid md:grid-cols-[1.4fr_1fr]"
+        initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}
+        className="relative w-full max-w-lg overflow-hidden rounded-t-[220px] rounded-b-2xl border border-[#E3C07A]/70 bg-[linear-gradient(#1A2D57,#0B152B)] px-6 md:px-10 pt-10 pb-8 text-center shadow-2xl shadow-black/50"
       >
-        <div className="p-7 md:p-12 text-center">
-          <img src="/Galeri/Logo.png" alt="Logo PAST" className="mx-auto h-32 w-32 object-contain" />
-          <p className="mt-6 text-lg font-medium text-[#2447D8]">You’re Invited</p>
-          <h1 className="mt-1 text-5xl md:text-7xl font-black tracking-tight leading-none">Grand Opening</h1>
-          <p className="mt-3 text-lg font-semibold">PT Pusat Andalan Sukses Terpadu</p>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-2 rounded-t-[212px] rounded-b-xl border border-[#E3C07A]/30" />
+
+        <div className="mx-auto grid h-28 w-28 place-items-center rounded-full bg-white ring-1 ring-[#E3C07A] ring-offset-4 ring-offset-[#1A2D57]">
+          <img src="/Galeri/Logo.png" alt="Logo PAST" className="h-24 w-24 object-contain" />
+        </div>
+
+        <p className="mt-7 text-base text-[#C5D0EA]">You’re Invited</p>
+        <h1 className="mt-2 font-['Lora',serif] text-6xl md:text-7xl font-semibold leading-none text-[#F1D79C]">Grand<br />Opening</h1>
+        <p className="mt-4 text-base font-semibold">PT Pusat Andalan Sukses Terpadu</p>
 
           {/* Pita yang digunting */}
-          <div aria-hidden="true" className="relative -mx-7 md:-mx-12 mt-2 mb-10">
+          <div aria-hidden="true" className="relative -mx-6 md:-mx-10 mt-4 mb-8">
             <div className="flex">
               {[false, true].map((flip) => (
                 <div key={String(flip)} className={`w-1/2 ${flip ? "-scale-x-100" : ""}`}>
@@ -182,7 +198,7 @@ function Hero() {
               ))}
             </div>
             <motion.div
-              className="absolute left-1/2 -ml-6 top-1/2 text-[#12203A]"
+              className="absolute left-1/2 -ml-6 top-1/2 text-[#E3C07A]"
               initial={{ y: 60, opacity: 0, rotate: -90 }}
               animate={{ y: [60, -10, 30], opacity: [0, 1, 0], rotate: -90 }}
               transition={{ delay: 0.8, duration: 1.6, times: [0, 0.6, 1] }}
@@ -193,7 +209,7 @@ function Hero() {
               <motion.span
                 key={i}
                 className="absolute left-1/2 top-1/3 h-3 w-1.5 rounded-sm"
-                style={{ background: ["#D7263D", "#2447D8", "#F59E0B", "#22C55E", "#8B5CF6"][i % 5] }}
+                style={{ background: ["#D7263D", "#E3C07A", "#F59E0B", "#22C55E", "#8B5CF6"][i % 5] }}
                 initial={{ opacity: 0 }}
                 animate={{ x: ((i * 47) % 300) - 150, y: [0, -40 - ((i * 29) % 70), 90], rotate: i * 67, opacity: [0, 1, 0] }}
                 transition={{ delay: 1.8, duration: 1.8 }}
@@ -201,22 +217,25 @@ function Hero() {
             ))}
           </div>
 
-          <p className="leading-relaxed text-slate-600">
-            Dengan hormat, kami mengundang Bapak/Ibu untuk hadir pada acara peresmian kantor baru kami.
-          </p>
-          <p className="mt-6 text-sm font-bold">Adv. Jony, S.E., S.H., M.Si., CA, CPMA, CPHCM, CFrA, CMT, C.Ht.®, C.Med.</p>
-          <p className="text-sm text-slate-500">Founder & CEO</p>
+        <p className="leading-relaxed text-[#C5D0EA]">
+          Dengan hormat, kami mengundang Bapak/Ibu untuk hadir pada acara peresmian kantor baru kami.
+        </p>
+
+        <div className="mt-8 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+          <p className="border-y border-[#E3C07A]/50 py-3 font-semibold">Jumat</p>
+          <p className="font-['Lora',serif] text-8xl font-bold leading-none text-[#F1D79C]">8</p>
+          <p className="border-y border-[#E3C07A]/50 py-3 font-semibold">Januari 2027</p>
+        </div>
+        <p className="mt-3 font-semibold">13.00 WIB – selesai</p>
+        <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-[#C5D0EA]">{address}</p>
+
+        <div className="relative mt-7 grid gap-3">
+          <a href="#attendance" className="rounded-full bg-[#E3C07A] py-3.5 text-sm font-bold text-[#0E1A33] transition hover:brightness-110">Konfirmasi Kehadiran</a>
+          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} target="_blank" rel="noopener noreferrer" className="rounded-full border border-[#E3C07A]/60 py-3.5 text-sm font-semibold transition hover:bg-white/10">Lihat Lokasi</a>
         </div>
 
-        <div className="bg-[#12203A] text-white p-7 md:p-10 flex flex-col justify-center text-center">
-          <p className="text-lg font-medium">Jumat</p>
-          <p className="text-8xl font-black leading-none my-2">8</p>
-          <p className="text-lg font-medium">Januari 2027</p>
-          <p className="mt-2 text-[#9DB2FF]">12.30 WIB – selesai</p>
-          <p className="mt-6 border-t border-white/20 pt-6 text-sm leading-relaxed text-white/80">{address}</p>
-          <a href="#attendance" className="mt-6 rounded-full bg-[#2447D8] py-3 text-sm font-semibold">Konfirmasi Kehadiran</a>
-          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} target="_blank" rel="noopener noreferrer" className="mt-3 rounded-full border border-white/40 py-3 text-sm font-semibold">Lihat Lokasi</a>
-        </div>
+        <p className="mt-8 text-sm font-bold leading-relaxed">Adv. Jony, S.E., S.H., M.Si., CA, CPMA, CPHCM, CFrA, CMT, C.Ht.®, C.Med.</p>
+        <p className="text-sm text-[#C5D0EA]">Founder & CEO</p>
       </motion.div>
     </section>
   );
@@ -224,11 +243,11 @@ function Hero() {
 
 function QRSection() {
   return (
-    <section className="py-14 bg-white">
+    <section className="py-20 bg-[linear-gradient(#E4EAF7,#F6F8FD)] text-[#0E1A33]">
       <div className="mx-auto max-w-xl px-5 text-center">
         <Reveal>
           <div className="text-[#2447D8] text-xs font-bold tracking-[0.25em]">DIGITAL COMPANY PROFILE</div>
-          <h2 className="mt-2 text-3xl md:text-4xl font-black tracking-tight">Scan Here</h2>
+          <h2 className="mt-2 text-3xl md:text-4xl font-['Lora',serif] font-bold">Scan Here</h2>
           <p className="mt-3 text-muted-foreground max-w-lg mx-auto">
             Scan this QR code to access our complete company profile, services, and offices directory.
           </p>
@@ -252,13 +271,13 @@ function QRSection() {
 
 function Services() {
   return (
-    <section id="services" className="py-28 bg-[#12203A] text-white relative overflow-hidden">
+    <section id="services" className="py-28 bg-[#0E1A33] text-white relative overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] hidden blur-[160px] rounded-full" />
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto">
-            <div className="text-[#9DB2FF] text-xs font-bold tracking-[0.25em]">WHAT WE DO</div>
-            <h2 className="mt-3 text-4xl md:text-5xl font-black tracking-tight">Our Professional <span className="text-[#9DB2FF]">Services</span></h2>
+            <div className="text-[#E3C07A] text-xs font-bold tracking-[0.25em]">WHAT WE DO</div>
+            <h2 className="mt-3 text-4xl md:text-5xl font-['Lora',serif] font-bold">Our Professional <span className="text-[#E3C07A]">Services</span></h2>
           </div>
         </Reveal>
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -267,7 +286,7 @@ function Services() {
               <Reveal key={s.title} delay={i * 0.05}>
                 <div className="group relative h-full rounded-3xl p-7 bg-white/5 border border-white/10 overflow-hidden hover:-translate-y-1 transition-transform duration-300">
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-white/10 via-transparent to-transparent" />
-                  <div className="absolute -top-px left-6 right-6 h-px bg-gradient-to-r from-transparent via-[#9DB2FF] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="absolute -top-px left-6 right-6 h-px bg-gradient-to-r from-transparent via-[#E3C07A] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="relative">
 
                     {/* Logo + Judul */}
@@ -286,7 +305,7 @@ function Services() {
                           {s.title}
                         </h3>
 
-                        <p className="mt-1 text-[#9DB2FF] font-semibold uppercase tracking-wide text-sm">
+                        <p className="mt-1 text-[#E3C07A] font-semibold uppercase tracking-wide text-sm">
                           {s.subtitle}
                         </p>
                       </div>
@@ -312,12 +331,12 @@ function Services() {
 
 function VideoSection() {
   return (
-    <section id="video" className="py-28 bg-[#12203A] text-white relative overflow-hidden">
-      <div className="absolute inset-0 bg-[#12203A] opacity-60" />
+    <section id="video" className="py-28 bg-[#0E1A33] text-white relative overflow-hidden">
+      <div className="absolute inset-0 bg-[#0E1A33] opacity-60" />
       <div className="relative mx-auto max-w-4xl px-4 md:px-7 text-center">
         <Reveal>
-          <div className="text-[#9DB2FF] text-xs font-bold tracking-[0.25em]">WATCH</div>
-          <h2 className="mt-3 text-4xl md:text-5xl font-black tracking-tight"> Indonesia Trauma Tax Center</h2>
+          <div className="text-[#E3C07A] text-xs font-bold tracking-[0.25em]">WATCH</div>
+          <h2 className="mt-3 text-4xl md:text-5xl font-['Lora',serif] font-bold"> Indonesia Trauma Tax Center</h2>
         </Reveal>
         <Reveal delay={0.15}>
           <div className="mt-12 relative rounded-3xl overflow-hidden border-2 border-[#2447D8] shadow-lg">
@@ -339,12 +358,12 @@ function VideoSection() {
 
 function AboutUs() {
   return (
-    <section className="py-28 bg-white">
+    <section className="py-24 bg-[#E4EAF7] text-[#0E1A33]">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
 
         <Reveal>
           <div className="text-center">
-            <h2 className="text-4xl font-black">
+            <h2 className="text-4xl font-['Lora',serif] font-bold">
               About Us & Our Locations
             </h2>
 
@@ -366,11 +385,11 @@ function AboutUs() {
                 className="w-36"
               />
 
-              <h3 className="mt-6 text-4xl font-black text-center">
+              <h3 className="mt-6 text-4xl font-['Lora',serif] font-bold text-center">
                 PT Pusat Andalan Sukses Terpadu
               </h3>
 
-              <p className="text-xl text-[#2447D8] font-semibold">
+              <p className="mt-2 text-center text-base md:text-xl text-[#2447D8] font-semibold">
                 Layanan Profesional Terpadu
               </p>
 
@@ -546,7 +565,7 @@ function Locations() {
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="mt-3 text-4xl md:text-5xl font-black tracking-tight">Our Office <span className="text-[#2447D8]">Locations</span></h2>
+            <h2 className="mt-3 text-4xl md:text-5xl font-['Lora',serif] font-bold">Our Office <span className="text-[#2447D8]">Locations</span></h2>
             <p className="mt-4 text-muted-foreground">Visit us at any of our branches across Indonesia for expert tax and management consulting.</p>
           </div>
         </Reveal>
@@ -628,12 +647,13 @@ function Attendance() {
   };
 
   return (
-    <section id="attendance" className="py-28 bg-white">
-      <div className="mx-auto max-w-3xl px-5">
+    <section id="attendance" className="py-24 bg-[radial-gradient(ellipse_at_top,#24407A,#0E1A33_70%)]">
+      <div className="mx-auto max-w-2xl px-4">
+        <div className="rounded-3xl border-t-4 border-[#E3C07A] bg-white px-5 py-10 md:px-10 text-[#0E1A33]">
         <Reveal>
           <div className="text-center">
             <div className="text-[#2447D8] text-xs font-bold tracking-[0.25em]">GRAND OPENING</div>
-            <h2 className="mt-3 text-4xl md:text-5xl font-black tracking-tight">
+            <h2 className="mt-3 text-4xl md:text-5xl font-['Lora',serif] font-bold">
               Daftar <span className="text-[#2447D8]">Hadir Tamu</span>
             </h2>
             <p className="mt-4 text-muted-foreground">
@@ -660,6 +680,7 @@ function Attendance() {
             </button>
           </form>
         </Reveal>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -671,7 +692,7 @@ function Attendance() {
             className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] max-w-[90vw] rounded-2xl px-6 py-4 text-sm font-medium shadow-soft text-white ${
               toast.type === "success" ? "bg-emerald-600"
               : toast.type === "error" ? "bg-red-600"
-              : "bg-[#12203A]"
+              : "bg-[#0E1A33]"
             }`}
           >
             {toast.msg}
@@ -686,7 +707,7 @@ function Attendance() {
 
 function Footer() {
   return (
-    <footer className="bg-[#12203A] text-white border-t border-white/10 py-10 relative overflow-hidden">
+    <footer className="bg-[#0E1A33] text-white border-t border-white/10 py-10 relative overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[220px] hidden blur-[120px] rounded-full" />
 
       <div className="relative mx-auto max-w-7xl px-5 flex flex-col items-center text-center">
@@ -768,7 +789,7 @@ function FloatingUI() {
 
 function LandingPage() {
   return (
-    <main className="bg-white text-foreground overflow-x-hidden">
+    <main className="font-['Plus_Jakarta_Sans',sans-serif] bg-[#0E1A33] text-foreground overflow-x-hidden">
       {/* <Navbar /> */}
       <Hero />
       <QRSection />
