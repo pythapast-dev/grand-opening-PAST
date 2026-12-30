@@ -233,7 +233,7 @@ function Hero() {
 
         <div className="relative mt-7 grid gap-3">
           <a href="#attendance" className="rounded-full bg-[#E3C07A] py-3.5 text-sm font-bold text-[#0E1A33] transition hover:brightness-110">Konfirmasi Kehadiran</a>
-          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} target="_blank" rel="noopener noreferrer" className="rounded-full border border-[#E3C07A]/60 py-3.5 text-sm font-semibold transition hover:bg-white/10">Lihat Lokasi</a>
+          <a href="https://maps.app.goo.gl/k6wxzLVY5XASSfG68" target="_blank" rel="noopener noreferrer" className="rounded-full border border-[#E3C07A]/60 py-3.5 text-sm font-semibold transition hover:bg-white/10">Lihat Lokasi</a>
         </div>
 
         <p className="mt-8 text-sm font-bold leading-relaxed">Adv. Jony, S.E., S.H., M.Si., CA, CPMA, CPHCM, CFrA, CMT, C.Ht.®, C.Med.</p>
@@ -586,10 +586,11 @@ function Locations() {
                 </div>
                 <p className="mt-4 text-sm text-muted-foreground leading-relaxed">{l.address}</p>
                 <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.address)}`}
+                  href={l.mapsUrl ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.address)}`}
                   target="_blank" rel="noopener noreferrer"
                   className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground hover:text-[#2447D8] transition"
                 >
+
                   Open in Google Maps <ArrowRight size={14} />
                 </a>
               </div>
