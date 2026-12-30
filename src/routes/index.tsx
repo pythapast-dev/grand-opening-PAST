@@ -27,7 +27,7 @@ export const Route = createFileRoute("/")({
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" },
-      { rel: "canonical", href: "/" },
+      { rel: "canonical", href: "https://grand-opening-past.vercel.app/" },
       { rel: "icon", type: "image/png", href: "/Galeri/Logo.png" },
     ],
     scripts: [{
