@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "PT Pusat Andalan Sukses Terpadu" },
       { property: "og:description", content: "Trusted partner for tax attorney, corporate tax, litigation, audit and management consulting." },
       { property: "og:url", content: "/" },
-      { property: "og:image", content: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=1600&q=80" },,
+      { property: "og:image", content: "https://grand-opening-past.vercel.app/Galeri/preview.jpg" },
     ],
     links: [
       { rel: "canonical", href: "/" },
