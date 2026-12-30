@@ -16,8 +16,8 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "Grand Opening PAST" },
       { name: "description", content: "Grand Opening in Jakarta. Premium tax attorney, corporate tax, litigation, audit and management consulting across 9 offices in Indonesia." },
-      { property: "og:title", content: "PT Pusat Andalan Sukses Terpadu" },
-      { property: "og:description", content: "Trusted partner for tax attorney, corporate tax, litigation, audit and management consulting." },
+      { property: "og:title", content: "Undangan Grand Opening PT Pusat Andalan Sukses Terpadu" },
+      { property: "og:description", content: "Jumat, 8 Januari 2027, pukul 13.00 WIB" },
       { property: "og:url", content: "/" },
       { property: "og:image", content: "https://grand-opening-past.vercel.app/Galeri/preview.jpeg" },
     ],
