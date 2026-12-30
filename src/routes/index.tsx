@@ -5,7 +5,7 @@ import {
   Scale, Building2, Gavel, MessageSquare, Briefcase, FileCheck2, Users,
   TrendingUp, Landmark, HeartHandshake, GraduationCap, Award, BadgeCheck,
   MapPin, Zap, Phone, Mail, Clock, ArrowRight, Menu, X, ChevronDown,
-  Star, MessageCircle, ArrowUp, Sparkles, Play, Send, Calendar, User2,
+  Star, MessageCircle, ArrowUp, Sparkles, Play, Send, Calendar, User2, Scissors,
 } from "lucide-react";
 import {
   services, gallery, locations, nav,
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Grand Opening PAST" },
-      { name: "description", content: "Grand Opening in Surabaya. Premium tax attorney, corporate tax, litigation, audit and management consulting across 9 offices in Indonesia." },
+      { name: "description", content: "Grand Opening in Jakarta. Premium tax attorney, corporate tax, litigation, audit and management consulting across 9 offices in Indonesia." },
       { property: "og:title", content: "PT Pusat Andalan Sukses Terpadu" },
       { property: "og:description", content: "Trusted partner for tax attorney, corporate tax, litigation, audit and management consulting." },
       { property: "og:url", content: "/" },
@@ -96,23 +96,23 @@ function Navbar() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   return (
-    <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? "glass-dark py-3" : "py-5"}`}>
+    <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? "bg-[#12203A]/95 py-3" : "py-5"}`}>
       <div className="mx-auto max-w-7xl px-5 md:px-8 flex items-center justify-between gap-6">
         <a href="#home" className="flex items-center gap-2.5 shrink-0">
-          <div className="h-9 w-9 rounded-xl btn-gold grid place-items-center font-black text-[15px]">G</div>
+          <div className="h-9 w-9 rounded-xl bg-[#2447D8] text-white grid place-items-center font-black text-[15px]">G</div>
           <div className="leading-tight">
             <div className="text-white font-bold tracking-tight text-[15px]">GRAND TAX</div>
-            <div className="text-gold text-[10px] font-semibold tracking-[0.2em]">ATTORNEY</div>
+            <div className="text-[#2447D8] text-[10px] font-semibold tracking-[0.2em]">ATTORNEY</div>
           </div>
         </a>
         <nav className="hidden lg:flex items-center gap-8">
           {nav.map((n) => (
-            <a key={n.label} href={n.href} className="text-white/80 hover:text-gold text-sm font-medium transition-colors">
+            <a key={n.label} href={n.href} className="text-white/80 hover:text-[#2447D8] text-sm font-medium transition-colors">
               {n.label}
             </a>
           ))}
         </nav>
-        <a href="#attendance" className="hidden lg:inline-flex btn-gold btn-gold-hover px-5 py-2.5 rounded-full text-sm font-semibold">
+        <a href="#attendance" className="hidden lg:inline-flex bg-[#2447D8] text-white hover:brightness-110 px-5 py-2.5 rounded-full text-sm font-semibold">
           Book Consultation
         </a>
         <button className="lg:hidden text-white p-2" onClick={() => setOpen(!open)} aria-label="Toggle menu">
@@ -123,14 +123,14 @@ function Navbar() {
         {open && (
           <motion.div
             initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
-            className="lg:hidden mx-5 mt-3 glass-dark rounded-2xl p-5"
+            className="lg:hidden mx-5 mt-3 bg-[#12203A]/95 rounded-2xl p-5"
           >
             <div className="flex flex-col gap-3">
               {nav.map((n) => (
                 <a key={n.label} href={n.href} onClick={() => setOpen(false)}
-                  className="text-white/85 hover:text-gold text-sm font-medium py-1.5">{n.label}</a>
+                  className="text-white/85 hover:text-[#2447D8] text-sm font-medium py-1.5">{n.label}</a>
               ))}
-              <a href="#attendance" onClick={() => setOpen(false)} className="btn-gold text-center px-5 py-2.5 rounded-full text-sm font-semibold mt-2">
+              <a href="#attendance" onClick={() => setOpen(false)} className="bg-[#2447D8] text-white text-center px-5 py-2.5 rounded-full text-sm font-semibold mt-2">
                 Book Consultation
               </a>
             </div>
@@ -141,124 +141,83 @@ function Navbar() {
   );
 }
 
-function Particles() {
-  const dots = Array.from({ length: 22 });
+function RibbonHalf() {
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden">
-      {dots.map((_, i) => (
-        <motion.span
-          key={i}
-          className="absolute rounded-full"
-          style={{
-            left: `${(i * 53) % 100}%`,
-            top: `${(i * 37) % 100}%`,
-            width: 3 + (i % 4),
-            height: 3 + (i % 4),
-            background: i % 3 === 0 ? "#FDBA2D" : "rgba(255,255,255,0.4)",
-            filter: "blur(0.5px)",
-          }}
-          animate={{ y: [0, -30, 0], opacity: [0.2, 0.8, 0.2] }}
-          transition={{ duration: 6 + (i % 5), repeat: Infinity, delay: i * 0.2 }}
-        />
-      ))}
-    </div>
+    <svg viewBox="0 0 200 130" className="block w-full">
+      <path d="M0 38 Q90 56 200 42 L200 70 Q90 84 0 66 Z" fill="#D7263D" />
+      <path d="M0 43 Q90 61 200 47" fill="none" stroke="#FF8A98" strokeWidth="2" />
+      <path d="M194 62 L150 122 L167 117 L174 130 L204 68 Z" fill="#A5132A" />
+      <path d="M198 54 C150 0 108 14 128 52 C142 82 176 72 198 60 Z" fill="#E8324A" />
+      <path d="M190 53 C160 25 134 26 142 49 C150 66 174 62 190 58 Z" fill="#9E1026" />
+      <path d="M200 40 Q180 38 180 56 Q180 74 200 72 Z" fill="#C21B33" />
+    </svg>
   );
 }
 
 function Hero() {
+  const address = "Latinos Business District, Jl. Raya Rawa Buntu Blk. D11 No.3, Serpong, Tangerang Selatan, Banten 15318";
+  const cut = { delay: 1.4, duration: 1 };
+
   return (
-    <section id="home" className="relative min-h-screen bg-hero-gradient overflow-hidden pt-15 pb-8">
-      <Particles />
-      <div className="absolute inset-x-0 top-24 mx-auto w-[600px] h-[600px] bg-gold/20 blur-[140px] rounded-full pointer-events-none" />
-      <div className="relative mx-auto max-w-7xl px-5 md:px-8">
-        <div className="text-center max-w-4xl mx-auto">
-          <Reveal>
-            {/* Logo */}
-          <div className=" w-17 h-17 rounded-full bg-[#F5B300] flex items-center justify-center mx-auto shadow-[0_0_40px_rgba(245,179,0,.45)]">
-          <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center">
-          <img src="/Galeri/Logo.png" alt="Logo" className="w-10 h-10 object-contain"/>
-        </div>
-      </div>
-            {/* Nama Perusahaan */}
-          <p className="text-gold font-bold uppercase tracking-wide text-lg mt-4 md:text-xl mb-5">
-            PT. PUSAT ANDALAN SUKSES TERPADU
-          </p>
-            {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-gold text-black font-semibold mb-2">
-            🎉
-            <span>NOW OFFICIALLY OPEN</span>
+    <section id="home" className="min-h-svh bg-[#F3F5F9] text-[#12203A] flex items-center justify-center px-4 py-8">
+      <motion.div
+        initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}
+        className="w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-xl grid md:grid-cols-[1.4fr_1fr]"
+      >
+        <div className="p-7 md:p-12 text-center">
+          <img src="/Galeri/Logo.png" alt="Logo PAST" className="mx-auto h-32 w-32 object-contain" />
+          <p className="mt-6 text-lg font-medium text-[#2447D8]">You’re Invited</p>
+          <h1 className="mt-1 text-5xl md:text-7xl font-black tracking-tight leading-none">Grand Opening</h1>
+          <p className="mt-3 text-lg font-semibold">PT Pusat Andalan Sukses Terpadu</p>
+
+          {/* Pita yang digunting */}
+          <div aria-hidden="true" className="relative -mx-7 md:-mx-12 mt-2 mb-10">
+            <div className="flex">
+              {[false, true].map((flip) => (
+                <div key={String(flip)} className={`w-1/2 ${flip ? "-scale-x-100" : ""}`}>
+                  <motion.div className="origin-[0%_40%]" animate={{ rotate: 6, x: -12 }} transition={{ delay: 1.8, type: "spring", stiffness: 60, damping: 8 }}>
+                    <RibbonHalf />
+                  </motion.div>
+                </div>
+              ))}
+            </div>
+            <motion.div
+              className="absolute left-1/2 -ml-6 top-1/2 text-[#12203A]"
+              initial={{ y: 60, opacity: 0, rotate: -90 }}
+              animate={{ y: [60, -10, 30], opacity: [0, 1, 0], rotate: -90 }}
+              transition={{ delay: 0.8, duration: 1.6, times: [0, 0.6, 1] }}
+            >
+              <Scissors size={48} />
+            </motion.div>
+            {Array.from({ length: 24 }, (_, i) => (
+              <motion.span
+                key={i}
+                className="absolute left-1/2 top-1/3 h-3 w-1.5 rounded-sm"
+                style={{ background: ["#D7263D", "#2447D8", "#F59E0B", "#22C55E", "#8B5CF6"][i % 5] }}
+                initial={{ opacity: 0 }}
+                animate={{ x: ((i * 47) % 300) - 150, y: [0, -40 - ((i * 29) % 70), 90], rotate: i * 67, opacity: [0, 1, 0] }}
+                transition={{ delay: 1.8, duration: 1.8 }}
+              />
+            ))}
           </div>
-            </Reveal>
-  <Reveal delay={0.1}>
-  <div className="mt-3">
 
-    <h1 className="text-white font-black tracking-tight text-5xl md:text-6xl lg:text-7xl leading-none">
-      Grand <span className="gold-gradient-text">Opening</span>
-    </h1>
-
-    <h2 className="mt-2 text-gold font-bold text-2xl md:text-3xl lg:text-4xl tracking-wide">
-      PT Pusat Andalan Sukses Terpadu
-    </h2>
-
-  </div>
-</Reveal>
-          <Reveal delay={0.2}>
-            <p className="mt-4 text-white/35 text-base md:text-lg leading-relaxed max-w-1xl mx-auto">
-            Celebrating the launch of our new office in Jakarta <br/> 
-            your trusted partner for integrated Legal, Tax, Curatorship, Forensic, Business, Psychology, Mental Health, and Professional Consulting services.
-            </p>
-          </Reveal>
+          <p className="leading-relaxed text-slate-600">
+            Dengan hormat, kami mengundang Bapak/Ibu untuk hadir pada acara peresmian kantor baru kami.
+          </p>
+          <p className="mt-6 text-sm font-bold">Adv. Jony, S.E., S.H., M.Si., CA, CPMA, CPHCM, CFrA, CMT, C.Ht.®, C.Med.</p>
+          <p className="text-sm text-slate-500">Founder & CEO</p>
         </div>
 
-        <div className="mt-10 md:mt-14 grid md:grid-cols-2 gap-6">
-          <Reveal>
-            <div className="glass-dark rounded-3xl p-8 h-full">
-              <div className="flex items-center gap-3 text-gold text-xs font-semibold tracking-[0.2em]">
-               <MapPin className="text-gold mt-1" size={16} />
-              OUR NEW OFFICE
-              </div>
-              <p className="mt-2 text-white/70 text-sm leading-relaxed"> 
-              Latinos Business District, Jl. Raya Rawa Buntu Blk. D11 No.3, Rw. Buntu, Kec. Serpong, Kota Tangerang Selatan, Banten 15318
-              </p>
-              <p className="mt-2 text-gold/70 text-sm leading-relaxed">
-              Jakarta  Indonesia
-              </p>
-              <div className="mt-6 grid gap-4 text-white/80 text-sm">
-                <div className="flex items-start gap-2"><Phone size={16} className="text-gold mt-0.5 shrink-0" /><span>0811619780</span></div>
-                <div className="flex items-start gap-2"><Clock size={16} className="text-gold mt-0.5 shrink-0" /><span>Jumat 8 Januari | 12:30–Selesai</span></div>
-              </div>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {["Tax & Customs Law", "Legal Services", "Tax Consulting", "Forensic Audit", "State Registered Accountant",  "Business Consulting", "Curatorship & PKPU","Hypnotherapy", "Psychology & Mental Health" ].map((t) => (
-                  <span key={t} className="text-xs font-medium text-gold border border-gold/40 rounded-full px-3 py-1">{t}</span>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.15}>
-            <div className="glass-dark rounded-3xl p-8 h-full flex flex-col sm:flex-row gap-6 items-center">
-              <div className="relative shrink-0">
-                <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-gold to-gold-glow blur-md opacity-70" />
-                <img
-                  src="/Galeri/Profile.jpg"
-                  alt="Managing Partner portrait"
-                  className="relative w-40 h-52 md:w-44 md:h-56 object-cover rounded-2xl border-2 border-gold"
-                  loading="lazy"
-                />
-              </div>
-              <div className="text-center sm:text-left">
-                <div className="text-gold text-xs font-semibold tracking-[0.2em]">Founder & CEO</div>
-                <h3 className="mt-2 text-white text-2xl font-bold">Adv. Jony, SE. SH. M.Si, CA, CPMA, CPHCM, CFrA, CMT, C.Ht®, C.Med</h3>
-                <p className="mt-5 text-gold/80 text-sm leading-7">
-                  Business Consulting <br />
-                  Legal & Financial Consulting <br/>
-                  Tax Consulting • Curatorship • Mediation (MA)
-                </p>
-              </div>
-            </div>
-          </Reveal>
+        <div className="bg-[#12203A] text-white p-7 md:p-10 flex flex-col justify-center text-center">
+          <p className="text-lg font-medium">Jumat</p>
+          <p className="text-8xl font-black leading-none my-2">8</p>
+          <p className="text-lg font-medium">Januari 2027</p>
+          <p className="mt-2 text-[#9DB2FF]">12.30 WIB – selesai</p>
+          <p className="mt-6 border-t border-white/20 pt-6 text-sm leading-relaxed text-white/80">{address}</p>
+          <a href="#attendance" className="mt-6 rounded-full bg-[#2447D8] py-3 text-sm font-semibold">Konfirmasi Kehadiran</a>
+          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} target="_blank" rel="noopener noreferrer" className="mt-3 rounded-full border border-white/40 py-3 text-sm font-semibold">Lihat Lokasi</a>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }
@@ -268,7 +227,7 @@ function QRSection() {
     <section className="py-14 bg-white">
       <div className="mx-auto max-w-xl px-5 text-center">
         <Reveal>
-          <div className="text-gold text-xs font-bold tracking-[0.25em]">DIGITAL COMPANY PROFILE</div>
+          <div className="text-[#2447D8] text-xs font-bold tracking-[0.25em]">DIGITAL COMPANY PROFILE</div>
           <h2 className="mt-2 text-3xl md:text-4xl font-black tracking-tight">Scan Here</h2>
           <p className="mt-3 text-muted-foreground max-w-lg mx-auto">
             Scan this QR code to access our complete company profile, services, and offices directory.
@@ -293,22 +252,22 @@ function QRSection() {
 
 function Services() {
   return (
-    <section id="services" className="py-28 bg-ink text-white relative overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gold/10 blur-[160px] rounded-full" />
+    <section id="services" className="py-28 bg-[#12203A] text-white relative overflow-hidden">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] hidden blur-[160px] rounded-full" />
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto">
-            <div className="text-gold text-xs font-bold tracking-[0.25em]">WHAT WE DO</div>
-            <h2 className="mt-3 text-4xl md:text-5xl font-black tracking-tight">Our Professional <span className="gold-gradient-text">Services</span></h2>
+            <div className="text-[#9DB2FF] text-xs font-bold tracking-[0.25em]">WHAT WE DO</div>
+            <h2 className="mt-3 text-4xl md:text-5xl font-black tracking-tight">Our Professional <span className="text-[#9DB2FF]">Services</span></h2>
           </div>
         </Reveal>
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {services.map((s, i) => {
             return (
               <Reveal key={s.title} delay={i * 0.05}>
-                <div className="group relative h-full rounded-3xl p-7 bg-ink-2 border border-white/10 overflow-hidden hover:-translate-y-1 transition-transform duration-300">
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-gold/20 via-transparent to-transparent" />
-                  <div className="absolute -top-px left-6 right-6 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="group relative h-full rounded-3xl p-7 bg-white/5 border border-white/10 overflow-hidden hover:-translate-y-1 transition-transform duration-300">
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-white/10 via-transparent to-transparent" />
+                  <div className="absolute -top-px left-6 right-6 h-px bg-gradient-to-r from-transparent via-[#9DB2FF] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="relative">
 
                     {/* Logo + Judul */}
@@ -327,7 +286,7 @@ function Services() {
                           {s.title}
                         </h3>
 
-                        <p className="mt-1 text-gold font-semibold uppercase tracking-wide text-sm">
+                        <p className="mt-1 text-[#9DB2FF] font-semibold uppercase tracking-wide text-sm">
                           {s.subtitle}
                         </p>
                       </div>
@@ -349,91 +308,19 @@ function Services() {
     );
   }
 
-function Seminars() {
-  const [active, setActive] = useState<null | typeof gallery[number]>(null);
-  return (
-    <section id="seminars" className="py-28 bg-white">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <Reveal>
-          <div className="text-center max-w-2xl mx-auto">
-            <div className="text-gold text-xs font-bold tracking-[0.25em]">GALLERY</div>
-            <h2 className="mt-3 text-4xl md:text-5xl font-black tracking-tight">Past Seminars & Activities</h2>
-            <p className="mt-4 text-muted-foreground">Explore our previous seminars and educational activities across Indonesia.</p>
-          </div>
-        </Reveal>
-        <div className="mt-14 columns-1 sm:columns-2 lg:columns-3 gap-5 [column-fill:_balance]">
-          {gallery.map((g, i) => (
-            <Reveal key={g.title} delay={(i % 6) * 0.04}>
-              <button
-                onClick={() => setActive(g)}
-                className="group mb-5 block w-full break-inside-avoid overflow-hidden rounded-3xl bg-secondary text-left shadow-soft hover:shadow-gold transition-shadow"
-              >
-                <div className="overflow-hidden">
-                <img
-                  src={g.img}
-                  alt={g.title}
-                  className={`w-full ${
-                    i % 3 === 0 ? "h-[430px]" : i % 3 === 1 ? "h-[430px]" : "h-[430px]"
-                  } object-contain bg-white group-hover:scale-105 transition-transform duration-500`}
-                />
-                </div>
-                <div className="p-5">
-                  <h4 className="font-bold text-base leading-tight">{g.title}</h4>
-                  <div className="mt-3 grid grid-cols-2 gap-2 text-xs text-muted-foreground">
-                    <div className="flex items-center gap-1.5"><MapPin size={12} className="text-gold" />{g.location}</div>
-                    <div className="flex items-center gap-1.5"><Calendar size={12} className="text-gold" />{g.date}</div>
-                    <div className="flex items-center gap-1.5 col-span-2"><User2 size={12} className="text-gold" />{g.speaker}</div>
-                  </div>
-                </div>
-              </button>
-            </Reveal>
-          ))}
-        </div>
-      </div>
 
-      <AnimatePresence>
-        {active && (
-          <motion.div
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            onClick={() => setActive(null)}
-            className="fixed inset-0 z-[80] bg-black/80 backdrop-blur-md grid place-items-center p-4"
-          >
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-              className="max-w-4xl w-full rounded-3xl overflow-hidden bg-ink-2 border border-white/10"
-            >
-              <img src={active.img} alt={active.title} className="w-full max-h-[70vh] object-cover" />
-              <div className="p-6 text-white">
-                <h3 className="text-xl font-bold">{active.title}</h3>
-                <div className="mt-2 text-sm text-white/70 flex flex-wrap gap-4">
-                  <span className="flex items-center gap-1.5"><MapPin size={14} className="text-gold" />{active.location}</span>
-                  <span className="flex items-center gap-1.5"><Calendar size={14} className="text-gold" />{active.date}</span>
-                  <span className="flex items-center gap-1.5"><User2 size={14} className="text-gold" />{active.speaker}</span>
-                </div>
-              </div>
-              <button aria-label="Close" onClick={() => setActive(null)} className="absolute top-4 right-4 h-10 w-10 rounded-full glass-dark text-white grid place-items-center">
-                <X size={18} />
-              </button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </section>
-  );
-}
 
 function VideoSection() {
   return (
-    <section id="video" className="py-28 bg-ink text-white relative overflow-hidden">
-      <div className="absolute inset-0 bg-hero-gradient opacity-60" />
+    <section id="video" className="py-28 bg-[#12203A] text-white relative overflow-hidden">
+      <div className="absolute inset-0 bg-[#12203A] opacity-60" />
       <div className="relative mx-auto max-w-4xl px-4 md:px-7 text-center">
         <Reveal>
-          <div className="text-gold text-xs font-bold tracking-[0.25em]">WATCH</div>
+          <div className="text-[#9DB2FF] text-xs font-bold tracking-[0.25em]">WATCH</div>
           <h2 className="mt-3 text-4xl md:text-5xl font-black tracking-tight"> Indonesia Trauma Tax Center</h2>
         </Reveal>
         <Reveal delay={0.15}>
-          <div className="mt-12 relative rounded-3xl overflow-hidden border-2 border-gold shadow-gold">
+          <div className="mt-12 relative rounded-3xl overflow-hidden border-2 border-[#2447D8] shadow-lg">
             <video
               controls
               className="w-full aspect-video bg-black"
@@ -441,7 +328,7 @@ function VideoSection() {
               <source src="/Galeri/Video/ittc.mp4" type="video/mp4" />
             </video>
             <div className="pointer-events-none absolute inset-0 grid place-items-center opacity-90 mix-blend-screen">
-              <div className="h-20 w-20 rounded-full btn-gold grid place-items-center opacity-0"><Play /></div>
+              <div className="h-20 w-20 rounded-full bg-[#2447D8] text-white grid place-items-center opacity-0"><Play /></div>
             </div>
           </div>
         </Reveal>
@@ -483,7 +370,7 @@ function AboutUs() {
                 PT Pusat Andalan Sukses Terpadu
               </h3>
 
-              <p className="text-xl text-gold font-semibold">
+              <p className="text-xl text-[#2447D8] font-semibold">
                 Layanan Profesional Terpadu
               </p>
 
@@ -491,45 +378,45 @@ function AboutUs() {
 
             {/* Description */}
 
-              <div className="mt-10 text-center space-y-2">
+              <div className="mt-10 grid sm:grid-cols-2 gap-x-10 text-center">
 
-              <h4 className="text-2xl font-bold">
+              <h4 className="border-b border-slate-200 py-3 text-base font-medium">
                 Alpha Sonic Law Firm - Advokat Hukum, Pajak & Bea Cukai
               </h4>
 
-              <h4 className="text-2xl font-bold">
+              <h4 className="border-b border-slate-200 py-3 text-base font-medium">
                 Kurator Kepailitan & Pengurus PKPU
               </h4>
 
-              <h4 className="text-2xl font-bold">
+              <h4 className="border-b border-slate-200 py-3 text-base font-medium">
                 Auditor Forensik Berlisensi
               </h4>
 
-              <h4 className="text-2xl font-bold">
+              <h4 className="border-b border-slate-200 py-3 text-base font-medium">
                 Akuntan Registrasi Negara ( CA )
               </h4>
 
-              <h4 className="text-2xl font-bold">
+              <h4 className="border-b border-slate-200 py-3 text-base font-medium">
                 Konsultan Manajemen & Pajak
               </h4>
 
-              <h4 className="text-2xl font-bold">
+              <h4 className="border-b border-slate-200 py-3 text-base font-medium">
                 Hipnoterapi Berlisensi
               </h4>
 
-              <h4 className="text-2xl font-bold">
+              <h4 className="border-b border-slate-200 py-3 text-base font-medium">
                 Indonesia Tax Trauma Center
               </h4>
 
-              <h4 className="text-2xl font-bold">
+              <h4 className="border-b border-slate-200 py-3 text-base font-medium">
                 Mindfulme - Platform Online PPA
               </h4>
 
-              <h4 className="text-2xl font-bold">
+              <h4 className="border-b border-slate-200 py-3 text-base font-medium">
                 Talent Psychology Insight
               </h4>
 
-               <h4 className="text-2xl font-bold">
+               <h4 className="border-b border-slate-200 py-3 text-base font-medium">
                 Mediator (MA)
               </h4>
 
@@ -539,8 +426,8 @@ function AboutUs() {
 
             <div className="mt-8 text-center">
 
-              <p className="text-gold font-semibold text-lg">
-                Adv. Jony, SE. SH. M.Si, CA, CPMA, CPHCM, CFrA, CMT, C.Ht®
+              <p className="text-[#2447D8] font-semibold text-lg">
+               Adv. Jony, S.E., S.H., M.Si., CA, CPMA, CPHCM, CFrA, CMT, C.Ht.®, C.Med.
               </p>
 
               <div className="mt-3 flex justify-center gap-8 text-muted-foreground flex-wrap">
@@ -655,24 +542,24 @@ function AboutUs() {
 
 function Locations() {
   return (
-    <section id="locations" className="py-28 bg-secondary">
+    <section id="locations" className="py-28 bg-[#F3F5F9]">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="mt-3 text-4xl md:text-5xl font-black tracking-tight">Our Office <span className="gold-gradient-text">Locations</span></h2>
+            <h2 className="mt-3 text-4xl md:text-5xl font-black tracking-tight">Our Office <span className="text-[#2447D8]">Locations</span></h2>
             <p className="mt-4 text-muted-foreground">Visit us at any of our branches across Indonesia for expert tax and management consulting.</p>
           </div>
         </Reveal>
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {locations.map((l, i) => (
             <Reveal key={l.city} delay={(i % 3) * 0.05}>
-              <div className="group h-full rounded-3xl bg-white p-6 shadow-soft hover:-translate-y-1 hover:shadow-gold transition-all duration-300 border border-transparent hover:border-gold/40">
+              <div className="group h-full rounded-3xl bg-white p-6 shadow-soft hover:-translate-y-1 hover:shadow-lg transition-all duration-300 border border-transparent hover:border-[#2447D8]/40">
                 <div className="flex items-start justify-between">
                   <div>
-                    <div className="text-gold text-xs font-bold tracking-[0.2em]">INDONESIA</div>
+                    <div className="text-[#2447D8] text-xs font-bold tracking-[0.2em]">INDONESIA</div>
                     <h3 className="mt-1 text-2xl font-bold">{l.city}</h3>
                   </div>
-                  <div className="h-11 w-11 rounded-xl bg-secondary grid place-items-center text-gold group-hover:btn-gold transition">
+                  <div className="h-11 w-11 rounded-xl bg-[#F3F5F9] grid place-items-center text-[#2447D8] group-hover:bg-[#2447D8] group-hover:text-white transition">
                     <MapPin size={18} />
                   </div>
                 </div>
@@ -680,7 +567,7 @@ function Locations() {
                 <a
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.address)}`}
                   target="_blank" rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground hover:text-gold transition"
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground hover:text-[#2447D8] transition"
                 >
                   Open in Google Maps <ArrowRight size={14} />
                 </a>
@@ -745,9 +632,9 @@ function Attendance() {
       <div className="mx-auto max-w-3xl px-5">
         <Reveal>
           <div className="text-center">
-            <div className="text-gold text-xs font-bold tracking-[0.25em]">GRAND OPENING</div>
+            <div className="text-[#2447D8] text-xs font-bold tracking-[0.25em]">GRAND OPENING</div>
             <h2 className="mt-3 text-4xl md:text-5xl font-black tracking-tight">
-              Daftar <span className="gold-gradient-text">Hadir Tamu</span>
+              Daftar <span className="text-[#2447D8]">Hadir Tamu</span>
             </h2>
             <p className="mt-4 text-muted-foreground">
               Mohon melengkapi data berikut sebagai konfirmasi kehadiran
@@ -767,7 +654,7 @@ function Attendance() {
             <button
               type="submit"
               disabled={submitting}
-              className="btn-gold rounded-full py-4 font-semibold disabled:opacity-60 disabled:cursor-not-allowed"
+              className="bg-[#2447D8] text-white rounded-full py-4 font-semibold disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {submitting ? "Mengirim..." : "Konfirmasi Kehadiran"}
             </button>
@@ -784,7 +671,7 @@ function Attendance() {
             className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] max-w-[90vw] rounded-2xl px-6 py-4 text-sm font-medium shadow-soft text-white ${
               toast.type === "success" ? "bg-emerald-600"
               : toast.type === "error" ? "bg-red-600"
-              : "bg-ink"
+              : "bg-[#12203A]"
             }`}
           >
             {toast.msg}
@@ -799,8 +686,8 @@ function Attendance() {
 
 function Footer() {
   return (
-    <footer className="bg-ink text-white border-t border-white/10 py-10 relative overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[220px] bg-gold/10 blur-[120px] rounded-full" />
+    <footer className="bg-[#12203A] text-white border-t border-white/10 py-10 relative overflow-hidden">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[220px] hidden blur-[120px] rounded-full" />
 
       <div className="relative mx-auto max-w-7xl px-5 flex flex-col items-center text-center">
 
@@ -810,9 +697,9 @@ function Footer() {
             className="
               w-16 h-16
               rounded-full
-              bg-[#F5B300]
+              bg-white
               flex items-center justify-center
-              shadow-[0_0_25px_rgba(245,179,0,.35)]
+              shadow-[0_0_25px_rgba(36,71,216,.35)]
             "
           >
             <div
@@ -855,7 +742,7 @@ function FloatingUI() {
   }, []);
   return (
     <>
-      <motion.div style={{ scaleX }} className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-gold-glow to-gold origin-left z-[60]" />
+      <motion.div style={{ scaleX }} className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#2447D8] to-[#2447D8] origin-left z-[60]" />
       {/* <a
         href="https://wa.me/628" target="_blank" rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
@@ -869,7 +756,7 @@ function FloatingUI() {
             initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.5 }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Back to top"
-            className="fixed bottom-6 right-6 z-50 h-14 w-14 rounded-full btn-gold grid place-items-center shadow-gold"
+            className="fixed bottom-6 right-6 z-50 h-14 w-14 rounded-full bg-[#2447D8] text-white grid place-items-center shadow-lg"
           >
             <ArrowUp size={22} />
           </motion.button>
@@ -886,7 +773,6 @@ function LandingPage() {
       <Hero />
       <QRSection />
       <Services />
-      <Seminars />
       <VideoSection />
       <AboutUs />
       <Locations />

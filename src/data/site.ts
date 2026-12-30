@@ -21,7 +21,7 @@ export const services = [
 ];
 
 export const gallery = [
-  { title: "Core Tax Payment Via PeB  2026", location: "Online (Zoom, Teams", date: "04 Feb 2026", speaker: "Adv. Jony, SE. SH. M.Si, CA, CPMA, CPHCM, CFrA, CMT, C.Ht®", img: "/Galeri/Seminar/Semiinar20264.jpeg" },
+  { title: "Core Tax Payment Via PeB  2026", location: "Online (Zoom, Teams", date: "04 Feb 2026", speaker: "Adv. Jony, S.E., S.H., M.Si., CA, CPMA, CPHCM, CFrA, CMT, C.Ht.®, C.Med.", img: "/Galeri/Seminar/Semiinar20264.jpeg" },
   { title: "Maksimalkan Potensi Usaha di Era Coretax", location: "Gaharu Room Grand City Hall", date: "19 Nov 2024", speaker: "Adv. Jony, SE. SH. M.Si, CA, CPMA, CPHCM, CFrA, CMT, C.Ht®", img: "/Galeri/Seminar/Seminar2024.jpeg" },
   { title: "Setelah CORETAX, Bagaimana Kelola Perpajakan Bisnis?", location: "Hotel Grand Elite Komp.RBC -Jl.Riau-Pekanbaru", date: "02 Mar 2025", speaker: "Adv. Jony, SE. SH. M.Si, CA, CPMA, CPHCM, CFrA, CMT, C.Ht®", img: "/Galeri/Seminar/Seminar2025.jpeg" },
   { title: "Cerdas Hadapi Aturan Pajak 2026", location: "Prioritas Lounge, SMBC Indonesia Medan", date: "13 Mar 2026", speaker: "Adv. Jony, SE. SH. M.Si, CA, CPMA, CPHCM, CFrA, CMT, C.Ht®", img: "/Galeri/Seminar/Seminar2026.jpeg" },
