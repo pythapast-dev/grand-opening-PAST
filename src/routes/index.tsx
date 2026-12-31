@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
       { title: "Grand Opening PAST" },
       { name: "description", content: "Grand Opening in Jakarta. Premium tax attorney, corporate tax, litigation, audit and management consulting across 9 offices in Indonesia." },
       { property: "og:title", content: "Undangan Grand Opening PT Pusat Andalan Sukses Terpadu" },
-      { property: "og:description", content: "Jumat, 8 Januari 2027, pukul 13.00 WIB" },
+      { property: "og:description", content: "Sabtu, 9 Januari 2027, pukul 13.00 WIB" },
       { property: "og:url", content: "https://grand-opening-past.vercel.app/" },
       { property: "og:image", content: "https://grand-opening-past.vercel.app/Galeri/preview-wa.jpg" },
       { property: "og:image:width", content: "1200" },
@@ -224,8 +224,8 @@ function Hero() {
         </p>
 
         <div className="mt-8 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
-          <p className="border-y border-[#E3C07A]/50 py-3 font-semibold">Jumat</p>
-          <p className="font-['Lora',serif] text-8xl font-bold leading-none text-[#F1D79C]">8</p>
+          <p className="border-y border-[#E3C07A]/50 py-3 font-semibold">Sabtu</p>
+          <p className="font-['Lora',serif] text-8xl font-bold leading-none text-[#F1D79C]">9</p>
           <p className="border-y border-[#E3C07A]/50 py-3 font-semibold">Januari 2027</p>
         </div>
         <p className="mt-3 font-semibold">13.00 WIB – selesai</p>
